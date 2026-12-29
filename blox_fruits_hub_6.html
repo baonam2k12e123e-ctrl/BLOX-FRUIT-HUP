@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>Blox Fruits Hub – Wiki & Gacha Lab</title>
+<style>
+:root{--bg:#0b0915;--panel:#171329;--panel2:#211b3b;--line:#39305d;--text:#f5f1ff;--muted:#aaa2c4;--cyan:#5ce1e6;--pink:#ff65bd;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#302052 0,transparent 32%),radial-gradient(circle at 100% 15%,#103c4a 0,transparent 27%),var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif}
+header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line);background:#0b0915cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:1000;letter-spacing:1px;font-size:clamp(25px,6vw,42px);background:linear-gradient(90deg,var(--cyan),#b7a0ff,var(--pink));color:transparent;background-clip:text}
+header p{margin:6px auto 0;color:var(--muted);max-width:720px;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 12px 4px;max-width:1200px;margin:auto}
+nav button,.btn{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--panel2);color:var(--text);font-weight:750;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:linear-gradient(100deg,#3b8d9c,#7549a6);border-color:#8bdbed}
+main{max-width:1200px;margin:auto;padding:16px}
+.hero{padding:18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#20183a,#122c3c);margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:24px}.hero p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:#0d0b19aa;border:1px solid var(--line);border-radius:13px;padding:11px}.stat b{display:block;font-size:21px;color:var(--cyan)}.stat small{color:var(--muted)}
+.panel{background:#141126;border:1px solid var(--line);border-radius:18px;padding:15px;margin:14px 0}
+h2{font-size:20px;margin:0 0 12px}h3{margin:0 0 6px}
+input,select{width:100%;background:#0d0b19;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;min-width:0}
+.toolbar{display:grid;grid-template-columns:1fr 180px;gap:9px;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
+.card{background:linear-gradient(160deg,#211b39,#131020);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;transition:.18s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.fruit-art{height:90px;border-radius:14px;display:grid;place-items:center;margin-bottom:9px;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 25%,#ffffff55,transparent 24%),linear-gradient(135deg,var(--a),var(--b))}
+.fruit-art:before{content:"";width:56px;height:56px;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 30% 25%,#fff9,transparent 20%),linear-gradient(140deg,var(--a),var(--b));border:2px solid #ffffff66;box-shadow:0 8px 18px #0008;transform:rotate(-18deg)}
+.fruit-art:after{content:"";position:absolute;width:17px;height:10px;border-radius:100% 0;background:#70d68a;top:14px;left:calc(50% + 7px);transform:rotate(-25deg);border:1px solid #d4ffbd}
+.fruit-art span{position:absolute;z-index:1;font-size:22px;text-shadow:0 2px 8px #000}
+.card b{display:block}.tag{font-size:11px;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#ffffff12;color:var(--cyan);font-size:11px;margin-top:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{min-height:130px;display:grid;place-items:center;text-align:center;border:1px dashed #6c5b9a;border-radius:15px;padding:12px;background:#0d0b19}
+.result .fruit-art{width:130px;height:100px}
+.big{font-size:27px;font-weight:900;color:var(--gold)}
+.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+button:disabled{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--cyan)}
+.links a{color:var(--cyan);text-decoration:none}.links a:hover{text-decoration:underline}
+.hidden{display:none!important}
+.featured{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.featured .card{padding:8px;text-align:center}
+.featured .fruit-art{height:65px}
+.featured .card b{font-size:12px}
+
+.gacha-stage{perspective:900px;min-height:205px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at center,#4b347a88 0,transparent 58%),linear-gradient(145deg,#151027,#0a0a16)}
+.gacha-stage:before,.gacha-stage:after{content:"";position:absolute;width:150px;height:150px;border:2px solid #9b83ff66;border-radius:50%;transform:rotateX(72deg);box-shadow:0 0 20px #8e62ff55}
+.gacha-stage:after{width:190px;height:190px;border-color:#5ce1e655;transform:rotateY(68deg) rotateX(72deg)}
+.fruit-3d{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:float3d 2.2s ease-in-out infinite;filter:drop-shadow(0 18px 16px #0009)}
+.fruit-3d .orb{position:absolute;inset:8px;border-radius:42% 58% 48% 52%;background:radial-gradient(circle at 28% 22%,#ffffff 0 3%,#ffffffaa 5%,transparent 19%),radial-gradient(circle at 35% 30%,var(--a),var(--b) 72%);border:3px solid #ffffff77;box-shadow:inset -12px -14px 22px #0005,inset 8px 8px 20px #ffffff66,0 0 28px var(--a);transform:rotateY(-20deg) rotateX(12deg)}
+.fruit-3d .leaf{position:absolute;width:34px;height:19px;left:54px;top:0;background:linear-gradient(120deg,#c5ffad,#298c54);border:2px solid #e2ffcc;border-radius:100% 0 100% 0;transform:rotate(-25deg) translateZ(16px);box-shadow:0 0 10px #79ff9c88}
+.fruit-3d .symbol{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;text-shadow:0 3px 8px #000a;transform:translateZ(28px)}
+.roll3d{animation:spinReveal 1.7s cubic-bezier(.15,.7,.2,1) both}
+@keyframes spinReveal{0%{transform:rotateY(0) rotateX(0) scale(.35);filter:blur(4px) brightness(2)}55%{transform:rotateY(620deg) rotateX(160deg) scale(1.25);filter:blur(0) brightness(1.7)}100%{transform:rotateY(1080deg) rotateX(360deg) scale(1);filter:brightness(1)}}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateY(-12deg)}50%{transform:translateY(-8px) rotateY(12deg)}}
+@media(prefers-reduced-motion:reduce){.fruit-3d,.roll3d{animation:none}}
+
+.mythic-reveal{animation:mythicPop .75s ease-out, mythicGlow 1.4s ease-in-out infinite alternate;border:1px solid #e7a7ff;box-shadow:0 0 18px #b65cff, inset 0 0 20px #7436a866}
+@keyframes mythicPop{0%{transform:scale(.55) rotate(-5deg);opacity:.2;filter:blur(8px)}65%{transform:scale(1.08);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+@keyframes mythicGlow{from{box-shadow:0 0 12px #a74cff,inset 0 0 10px #7436a844}to{box-shadow:0 0 32px #ff68da,inset 0 0 24px #a74cff88}}
+.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#ffd36a12;border-radius:8px;color:#e8dcb9;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
+@media(max-width:620px){.featured{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.featured .fruit-art{height:48px}.featured .card{padding:5px}.featured .card b{font-size:10px}header{position:relative}.toolbar,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:8px}.stat b{font-size:17px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">BLOX FRUITS HUB</div>
+ <p>Fan-made encyclopedia • Fruit gallery • Gacha Lab • Update tracker</p>
+ <nav id="nav">
+  <button class="active" data-page="fruits">🍈 Trái ác quỷ</button>
+  <button data-page="gacha">🎲 Gacha thử nghiệm</button>
+  <button data-page="world">🌊 Thế giới</button>
+  <button data-page="systems">⚙️ Hệ thống</button>
+  <button data-page="updates">📰 Update mới</button>
+ </nav>
+</header>
+<main>
+<section class="hero">
+ <h1>Khám phá thế giới Blox Fruits</h1>
+ <p>Tra cứu nhanh danh sách trái, hệ, độ hiếm, giá tham khảo; thử mô phỏng quay và tự theo dõi số lần quay.</p>
+ <div class="stats">
+  <div class="stat"><b id="fruitCount">42</b><small>Trái trong danh mục</small></div>
+  <div class="stat"><b id="rollCount">0</b><small>Lượt mô phỏng</small></div>
+  <div class="stat"><b id="mythCount">0</b><small>Mythical đã quay</small></div>
+ </div>
+</section>
+
+<section id="page-fruits">
+ <div class="panel">
+  <h2>🍈 Thư viện trái ác quỷ</h2>
+  <div class="toolbar"><input id="search" placeholder="Tìm tên trái..."><select id="rarity"><option value="">Tất cả độ hiếm</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option><option>Mythical</option></select></div>
+  <div class="cards" id="fruitGrid"></div>
+  <p class="muted">Chạm vào một thẻ để xem thông tin nhanh. Hình minh họa được vẽ bằng CSS cho trang này, không phải ảnh gốc của game/wiki.</p>
+ </div>
+ <div class="panel hidden" id="fruitDetail"></div>
+</section>
+
+<section id="page-gacha" class="hidden">
+ <div class="panel">
+  <h2>🎲 Gacha Lab – mô phỏng quay trái</h2>
+  <p class="muted">Đây là trò mô phỏng để thử nghiệm số lượt, không kết nối máy chủ Roblox và không dùng Beli/Robux thật.</p>
+  <div class="two">
+   <div>
+    <label>Chế độ quay</label><select id="gachaMode"><option value="balanced">Mô phỏng cân bằng (tùy chỉnh được)</option><option value="rarity">Mô phỏng theo độ hiếm</option></select>
+    <label style="display:block;margin-top:12px">Số lượt quay</label><input id="batch" type="number" min="1" max="10000" value="1">
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="rollBtn">✨ QUAY</button><button class="btn" id="resetBtn">Đặt lại thống kê</button></div>
+    <p class="muted">Chế độ cân bằng: mỗi trái có cơ hội như nhau. Chế độ độ hiếm: Common dễ ra hơn, Mythical hiếm hơn. Đây không phải tỉ lệ thật trong game.</p>
+   </div>
+   <div class="result" id="rollResult"><div style="width:100%"><div class="gacha-stage"><div class="fruit-3d" style="--a:#a98cff;--b:#3c2677"><div class="orb"></div><div class="leaf"></div><div class="symbol">?</div></div></div><div class="big">Sẵn sàng quay</div><b>Chưa có kết quả</b><p class="muted">Trái sẽ xuất hiện với hiệu ứng xoay 3D</p></div></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>📊 Thống kê của bạn</h2>
+  <div class="stats">
+   <div class="stat"><b id="total">0</b><small>Tổng lượt</small></div><div class="stat"><b id="mythical">0</b><small>Mythical</small></div><div class="stat"><b id="legendary">0</b><small>Legendary</small></div>
+  </div>
+  <p id="luckText" class="muted">Hãy quay thử để bắt đầu thống kê.</p>
+  <div style="overflow:auto"><table><thead><tr><th>Trái</th><th>Số lần</th><th>Tỉ lệ trong kết quả</th></tr></thead><tbody id="statsRows"><tr><td colspan="3">Chưa có dữ liệu</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section id="page-world" class="hidden">
+ <div class="panel"><h2>🌊 Các vùng biển</h2><div class="cards">
+  <div class="card"><div class="fruit-art" style="--a:#42c9d6;--b:#2450a5"><span>🌴</span></div><b>First Sea</b><div class="tag">Biển thứ nhất • khu vực khởi đầu</div><p class="muted">Đảo khởi đầu, nhiệm vụ lên cấp, NPC và boss cơ bản.</p></div>
+  <div class="card"><div class="fruit-art" style="--a:#8b73d8;--b:#3b276d"><span>🏝️</span></div><b>Second Sea</b><div class="tag">Biển thứ hai</div><p class="muted">Có raid, thức tỉnh trái, nhiều nhiệm vụ và hoạt động nâng cấp.</p></div>
+  <div class="card"><div class="fruit-art" style="--a:#ef9d55;--b:#9a365e"><span>🌋</span></div><b>Third Sea</b><div class="tag">Biển thứ ba</div><p class="muted">Khu vực cấp cao với boss, sự kiện biển và hệ thống cuối game.</p></div>
+ </div></div>
+ <div class="panel"><h2>🧭 Nội dung cần tra cứu</h2><p>Đảo & nhiệm vụ • NPC • Boss • Sea Events • Raid • Lair • Vật liệu • Phụ kiện • Chủng tộc • Fighting Styles • Danh hiệu • Cơ chế nâng cấp.</p><p class="notice">Các mục trên là bản đồ danh mục. Chi tiết vị trí, yêu cầu cấp và phần thưởng có thể thay đổi theo phiên bản; hãy kiểm tra wiki và thông báo nhà phát triển trước khi dùng.</p></div>
+</section>
+
+<section id="page-systems" class="hidden">
+ <div class="panel"><h2>⚙️ Hệ thống trong game</h2><div class="cards">
+  <div class="card"><h3>🧬 Races</h3><p class="muted">Chủng tộc và các cấp tiến hóa; kỹ năng đặc trưng và điều kiện mở khóa.</p></div>
+  <div class="card"><h3>🥋 Fighting Styles</h3><p class="muted">Phong cách chiến đấu, yêu cầu mở khóa và hướng nâng cấp.</p></div>
+  <div class="card"><h3>✨ Awakening & Raids</h3><p class="muted">Raid, Fragment và thức tỉnh kỹ năng của một số trái.</p></div>
+  <div class="card"><h3>🎒 Accessories & Materials</h3><p class="muted">Phụ kiện, nguyên liệu, vật phẩm và cách chúng được dùng.</p></div>
+  <div class="card"><h3>🏷️ Titles & Mechanics</h3><p class="muted">Danh hiệu, chỉ số, giao dịch, spawn và cơ chế chung.</p></div>
+  <div class="card"><h3>🎄 Events & Skins</h3><p class="muted">Sự kiện giới hạn, skin trái và phần thưởng theo mùa.</p></div>
+ </div></div>
+ <div class="panel"><h2>📚 Mở wiki để xem dữ liệu chuyên sâu</h2><p class="links"><a target="_blank" href="https://bloxfruitswiki.org/">Blox Fruits Wiki (cộng đồng)</a> · <a target="_blank" href="https://www.roblox.com/games/2753915549/Blox-Fruits">Trang game Roblox</a></p></div>
+</section>
+
+<section id="page-updates" class="hidden">
+ <div class="panel"><h2>📰 Theo dõi cập nhật</h2>
+  <div class="notice">Cập nhật mới nhất được ghi nhận trong dữ liệu trang này: <b>Update 31 – Venom Rework</b>, phát hành ngày 24/12/2026. Hãy mở nguồn để xác nhận thay đổi mới nhất trước khi chơi.</div>
+  <div class="card" style="margin-top:12px"><div class="row"><span class="pill">UPDATE 31</span><span class="pill">24/12/2026</span></div><h3 style="margin-top:9px">Venom Rework & sự kiện mùa lễ</h3><p class="muted">Thông tin được các trang theo dõi cập nhật ghi nhận gồm làm mới Venom, một số thay đổi/rework trái, biến thể Dragon North và hoạt động mùa lễ. Chi tiết có thể thay đổi.</p><p class="links"><a target="_blank" href="https://gamerrobot.com/blogs/news">Tin tức Gamer Robot</a> · <a target="_blank" href="https://bloxfruits-wiki.com/wiki/updates/31/">Tóm tắt Update 31</a></p></div>
+  <div class="card" style="margin-top:10px"><h3>🔄 Kiểm tra thông tin mới</h3><p class="muted">Trang web tĩnh không tự lấy dữ liệu live. Nút bên dưới mở trang tin chính thức để bạn kiểm tra; khi có update, cần cập nhật dữ liệu website trên GitHub.</p><button class="btn primary" onclick="window.open('https://gamerrobot.com/blogs/news','_blank')">Mở tin chính thức</button> <button class="btn" onclick="window.open('https://bloxfruitswiki.org/','_blank')">Mở Wiki</button></div>
+  <p class="muted">Nguồn tham khảo: trang tin Gamer Robot và wiki cộng đồng. Wiki không do nhà phát triển quản lý.</p>
+ </div>
+</section>
+</main>
+<footer>BLOX FRUITS HUB • Fan project, không liên kết với Roblox hoặc Gamer Robot Inc. • Dữ liệu tham khảo có thể lỗi thời.</footer>
+<script>
+const fruits = [
+["Rocket","Common","Natural","5,000","50","#d8d5d0","#747b8b","🚀"],
+["Spin","Common","Natural","7,500","75","#b5f2e8","#318c91","🌀"],
+["Blade","Common","Natural","30,000","100","#d9e5ef","#7186aa","🗡️"],
+["Spring","Common","Natural","60,000","180","#f6b5cc","#c44f86","〰️"],
+["Bomb","Common","Natural","80,000","220","#ff9c72","#b92d46","💣"],
+["Smoke","Common","Elemental","100,000","250","#e4e8ee","#697b91","☁️"],
+["Spike","Common","Natural","180,000","380","#e4c6ff","#7546a2","✴️"],
+["Flame","Uncommon","Elemental","250,000","550","#ffb04d","#d93627","🔥"],
+["Ice","Uncommon","Elemental","350,000","750","#c7f6ff","#438fc9","❄️"],
+["Sand","Uncommon","Elemental","420,000","850","#f3d18a","#ad7b38","🏜️"],
+["Dark","Uncommon","Elemental","500,000","950","#8b80b6","#242039","🌑"],
+["Eagle","Uncommon","Beast","550,000","975","#d8c78b","#6b914e","🦅"],
+["Diamond","Uncommon","Natural","600,000","1,000","#b9eaff","#6d9ed0","💎"],
+["Light","Uncommon","Elemental","650,000","1,100","#fff2a6","#d4a735","☀️"],
+["Rubber","Uncommon","Natural","750,000","1,200","#f6a4aa","#c84b62","🔴"],
+["Ghost","Rare","Natural","940,000","1,275","#e3e3f5","#8181b6","👻"],
+["Magma","Rare","Elemental","960,000","1,300","#ff9864","#9f251e","🌋"],
+["Quake","Rare","Natural","1,000,000","1,500","#d7c5ff","#7652ae","💥"],
+["Buddha","Rare","Beast","1,200,000","1,650","#fff1a0","#c19a3a","🧘"],
+["Love","Legendary","Natural","1,300,000","1,700","#ffb5d7","#d54c8e","💗"],
+["Creation","Legendary","Natural","1,400,000","1,750","#c7b5ff","#684eb1","🪄"],
+["Spider","Legendary","Natural","1,500,000","1,800","#f6b6dd","#9e478a","🕸️"],
+["Sound","Legendary","Natural","1,700,000","1,900","#b8e8ff","#5073ba","🎵"],
+["Phoenix","Legendary","Beast","1,800,000","2,000","#ffbd83","#d75a37","🪽"],
+["Portal","Legendary","Natural","1,900,000","2,000","#b9a2ff","#5430a3","🌀"],
+["Lightning","Legendary","Elemental","2,100,000","2,100","#fff08a","#8e7bd5","⚡"],
+["Pain","Legendary","Natural","2,300,000","2,200","#b3d2ff","#566aab","💠"],
+["Blizzard","Legendary","Elemental","2,400,000","2,250","#d8f5ff","#619dbd","🌨️"],
+["Gravity","Mythical","Natural","2,500,000","2,300","#bca2ff","#5a368c","🪐"],
+["Mammoth","Mythical","Beast","2,700,000","2,350","#c8b38d","#795d39","🦣"],
+["T-Rex","Mythical","Beast","2,700,000","2,350","#9ad57e","#397b42","🦖"],
+["Dough","Mythical","Elemental","2,800,000","2,400","#ffc4df","#b75b8d","🍩"],
+["Shadow","Mythical","Natural","2,900,000","2,425","#9a83ba","#332344","🌘"],
+["Venom","Mythical","Natural","3,000,000","2,450","#b9e66c","#4a8b31","🐍"],
+["Gas","Mythical","Elemental","3,200,000","2,500","#b8e3bd","#4a8a75","☣️"],
+["Spirit","Mythical","Natural","3,400,000","2,550","#e5c1ff","#6d56b2","👼"],
+["Tiger","Mythical","Beast","5,000,000","3,000","#ffc17a","#b65a27","🐅"],
+["Yeti","Mythical","Beast","5,000,000","3,000","#d6f7ff","#6798b8","❄️"],
+["Magnet","Mythical","Natural","6,000,000","3,500","#f3a6d8","#8d4b98","🧲"],
+["Kitsune","Mythical","Beast","8,000,000","4,000","#ffb5e7","#8b50b8","🦊"],
+["Control","Mythical","Natural","9,000,000","4,000","#b5c6ff","#5557a7","🔮"],
+["Dragon","Mythical","Beast","15,000,000","5,000","#ff9b71","#9f302a","🐉"]
+];
+const $=id=>document.getElementById(id);
+function art(f){return `<div class="fruit-art" style="--a:${f[5]};--b:${f[6]}"><span>${f[7]}</span></div>`}
+function showFruits(){let q=$("search").value.toLowerCase(),r=$("rarity").value;let arr=fruits.filter(f=>f[0].toLowerCase().includes(q)&&(!r||f[1]===r));$("fruitGrid").innerHTML=arr.map(f=>`<div class="card" onclick="detail('${f[0]}')">${art(f)}<b>${f[0]}</b><div class="tag">${f[2]} • ${f[1]}</div><span class="pill">${f[3]} Beli</span></div>`).join("")||"<p>Không tìm thấy trái.</p>";}
+function detail(name){let f=fruits.find(x=>x[0]===name);$("fruitDetail").classList.remove("hidden");$("fruitDetail").innerHTML=`<div class="row">${art(f)}<div><h2>${f[0]} Fruit</h2><p>${f[2]} • ${f[1]}</p><p class="muted">Giá tham khảo: ${f[3]} Beli / ${f[4]} Robux.</p></div></div><p class="muted">Thông tin chiêu thức, mastery, awakening và thay đổi sau rework cần đối chiếu wiki mới nhất.</p><button class="btn" onclick="window.open('https://bloxfruitswiki.org/wiki/${encodeURIComponent(f[0])}_Fruit/','_blank')">Tra trang wiki của trái</button>`;$("fruitDetail").scrollIntoView({behavior:"smooth",block:"nearest"});}
+$("search").addEventListener("input",showFruits);$("rarity").addEventListener("change",showFruits);showFruits();
+$("featuredFruits").innerHTML=featuredNames.map(name=>{let f=fruits.find(x=>x[0]===name);return `<div class="card">${art(f)}<b>${f[0]}</b><div class="tag">${f[1]}</div></div>`}).join("");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("main section[id^=page-]").forEach(s=>s.classList.add("hidden"));$("page-"+b.dataset.page).classList.remove("hidden");});
+let counts={},total=0;
+const weight={Common:45,Uncommon:28,Rare:15,Legendary:9,Mythical:3};
+const featuredNames=["Dragon","Kitsune","Buddha","Dough","Portal"];
+function pick(){if($("gachaMode").value==="balanced")return fruits[Math.floor(Math.random()*fruits.length)];let sum=fruits.reduce((s,f)=>s+weight[f[1]],0),n=Math.random()*sum;for(let f of fruits){n-=weight[f[1]];if(n<=0)return f;}return fruits[0];}
+function renderStats(){let mythical=0,legendary=0;for(let f of fruits){let c=counts[f[0]]||0;if(f[1]==="Mythical")mythical+=c;if(f[1]==="Legendary")legendary+=c;}$("total").textContent=total;$("mythical").textContent=mythical;$("legendary").textContent=legendary;$("rollCount").textContent=total;$("mythCount").textContent=mythical;
+let rows=fruits.filter(f=>counts[f[0]]).sort((a,b)=>counts[b[0]]-counts[a[0]]);$("statsRows").innerHTML=rows.length?rows.map(f=>`<tr><td>${f[0]}</td><td>${counts[f[0]]}</td><td>${(counts[f[0]]/total*100).toFixed(2)}%</td></tr>`).join(""):'<tr><td colspan="3">Chưa có dữ liệu</td></tr>';
+$("luckText").textContent=total?`Bạn đã mô phỏng ${total.toLocaleString()} lượt. Thống kê chỉ phản ánh các lượt quay trên trang này, không dự đoán kết quả trong game.`:"Hãy quay thử để bắt đầu thống kê.";}
+$("rollBtn").onclick=()=>{let n=Math.max(1,Math.min(10000,parseInt($("batch").value)||1)),last;for(let i=0;i<n;i++){last=pick();counts[last[0]]=(counts[last[0]]||0)+1;}total+=n;const isMythic=last[1]==="Mythical";$("rollResult").innerHTML=`<div class="${isMythic?'mythic-reveal':''}" style="width:100%"><div class="gacha-stage"><div class="fruit-3d roll3d" style="--a:${last[5]};--b:${last[6]}"><div class="orb"></div><div class="leaf"></div><div class="symbol">${last[7]}</div></div></div><div class="big">${isMythic?'✨ MYTHICAL REVEAL ✨':last[0]}</div><b>${last[0]} • ${last[1]} • ${last[2]}</b><p class="muted">Kết quả cuối trong ${n.toLocaleString()} lượt vừa quay</p>${isMythic?'<p class="pill">✨ HIẾM • HIỆU ỨNG 3D ✨</p>':''}</div>`;if(isMythic)playReveal();renderStats();};
+$("resetBtn").onclick=()=>{if(confirm("Xóa thống kê mô phỏng?")){counts={};total=0;$("rollResult").innerHTML='<div><div class="big">?</div><b>Chưa quay</b></div>';renderStats();}};
+// Nhạc nền phonk-inspired tự tạo bằng Web Audio (không chứa sample/bản thu thương mại).
+let audioCtx=null, musicTimer=null, musicOn=false, beatStep=0;
+function audioReady(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();}
+function tone(freq,dur,type="sine",gain=.04,when=0){if(!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime+when);g.gain.setValueAtTime(gain,audioCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+when+dur);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+when);o.stop(audioCtx.currentTime+when+dur);}
+function beat(){if(!musicOn)return;let t=audioCtx.currentTime;let s=beatStep%8;if(s===0||s===4)tone(58,.18,"sine",.18);if(s===2||s===6)tone(170,.07,"triangle",.035);if(s%2===0)tone([110,110,130.8,98][Math.floor(beatStep/8)%4],.12,"sawtooth",.025);beatStep++;musicTimer=setTimeout(beat,220);}
+$("musicBtn").onclick=()=>{audioReady();musicOn=!musicOn;if(musicOn){beatStep=0;beat();$("musicBtn").textContent="♫ Tắt nhạc nền";$("musicStatus").textContent="Đang phát beat phonk tự tạo."; }else{clearTimeout(musicTimer);$("musicBtn").textContent="♫ Bật nhạc phonk nền";$("musicStatus").textContent="Nhạc đã tắt."; }};
+function playReveal(){try{audioReady();tone(220,.25,"sawtooth",.08);tone(440,.32,"triangle",.07,.12);tone(660,.45,"sine",.06,.25);}catch(e){}}
+
+renderStats();
+</script>
+</body></html>
